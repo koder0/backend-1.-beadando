@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felvi - Felvételizők</title>
+    {% load static %}
+    {% load bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm bg-dark navbar-dark fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"><u>Felvi</u> - Felvételizők</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="collapsibleNavbar">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+            <a class="nav-link active" href="/">Főoldal</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="/feltoltes/">Feltöltés</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="/felviadmin/">Admin</a>
+            </li>
+        </ul>
+        </div>
+    </div>
+    </nav>
+    <main class="mt-5">
+        <section>
+    <table class="table table-striped table-responsive">
+    <thead class="thead-dark">
+        <tr>
+            <th scope="col">Név</th>
+            <th scope="col">Születési év</th>
+            <th scope="col">Pont</th>
+            <th scope="col">Választott szak</th>
+            <th scope="col"></th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        {% for felv in felvetelizo  %}
+        <tr>
+            <td>{{felv.nev}}</td>
+            <td>{{felv.szul_ev}}</td>
+            <td>{{felv.pontszam}}</td>
+            <td>{{felv.szak}}</td>
+            <td>
+                <form action="{% url 'felveteli:torles' felv.id %}" method="POST">
+                    {% csrf_token %}
+                    <input class="btn btn-danger" type="submit" value="Törlés">
+                </form>
+            </td>
+            
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+</main>
+</body>
+</html>
